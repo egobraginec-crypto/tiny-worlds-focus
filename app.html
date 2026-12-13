@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiny Worlds Focus (demo)</title>
+<meta name="description" content="Browser demo of Tiny Worlds Focus: a focus timer that builds a tiny voxel world as you study.">
+<meta name="theme-color" content="#F3ECE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpolygon points='10,1 19,6 10,11 1,6' fill='%23E9C98F'/%3E%3Cpolygon points='1,6 10,11 10,21 1,16' fill='%23B5533A'/%3E%3Cpolygon points='19,6 10,11 10,21 19,16' fill='%238F3F2B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <button type="button" class="bar-btn" id="navHome">Worlds</button>
+    <div class="brand">Tiny Worlds Focus <span class="tag">demo</span></div>
+    <button type="button" class="bar-btn" id="navShelf">Shelf</button>
+  </header>
+
+  <!-- HOME: create a goal / continue -->
+  <main id="screen-home" class="screen">
+    <h1 class="h1">What are you focusing on?</h1>
+    <label class="field">
+      <span class="label">Goal name</span>
+      <input id="goalName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Finals week, Chemistry">
+    </label>
+
+    <div class="label" id="pickLabel">Pick a world</div>
+    <div class="world-pick" role="radiogroup" aria-labelledby="pickLabel" id="worldPick"></div>
+
+    <div class="label" id="sizeLabel">World size (focus needed to finish it)</div>
+    <div class="seg" role="radiogroup" aria-labelledby="sizeLabel" id="sizePick"></div>
+
+    <button type="button" class="btn primary wide" id="btnCreate">Start building</button>
+
+    <section id="progressWrap" hidden>
+      <h2 class="h2">In progress</h2>
+      <ul class="goal-list" id="goalList"></ul>
+    </section>
+
+    <p class="fine">Progress is saved only in this browser (localStorage). No account, no tracking.</p>
+  </main>
+
+  <!-- WORLD: build it -->
+  <main id="screen-world" class="screen" hidden>
+    <div class="stage" id="stage">
+      <canvas id="worldCanvas" role="img" aria-label="Your miniature world"></canvas>
+      <div class="badge fast-badge" id="fastBadge" hidden>Fast mode 60x · demo speed</div>
+      <div class="badge piece-badge" id="pieceBadge">Piece 0 of 150</div>
+    </div>
+
+    <div class="goal-head">
+      <div>
+        <div class="goal-name" id="goalTitle">Goal</div>
+        <div class="goal-sub" id="goalSub">Lighthouse Island</div>
+      </div>
+      <div class="goal-total">
+        <div class="num" id="goalHours">0 h 0 min</div>
+        <div class="goal-sub" id="goalHoursNote">focused in total</div>
+      </div>
+    </div>
+    <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+
+    <section class="timer card">
+      <div class="clock" id="clock" aria-live="off">25:00</div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnStart">Start focus</button>
+        <button type="button" class="btn" id="btnPause" hidden>Pause</button>
+        <button type="button" class="btn ghost" id="btnEnd" hidden>End session</button>
+      </div>
+      <div class="clock-sub" id="clockSub">Pick a length and start. Every few minutes of focus places a piece.</div>
+
+      <div class="seg presets" id="presets" role="radiogroup" aria-label="Session length"></div>
+      <div class="custom-row" id="customRow" hidden>
+        <label for="customMin">Minutes (1-180)</label>
+        <input id="customMin" type="number" inputmode="numeric" min="1" max="180" value="30">
+      </div>
+    </section>
+
+    <section class="card toggles">
+      <label class="toggle">
+        <input type="checkbox" id="optStrict">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="t-text"><strong>Strict mode</strong>
+          <span class="t-note">If you leave this tab for more than 10 seconds during a session, the piece being built cracks and the minutes since your last placed piece are lost. Pieces already placed are always safe. The demo asks your browser to keep the screen on during a session; if your phone still locks, that counts as leaving.</span></span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optFast">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="t-text"><strong>Fast mode (for testing and recording)</strong>
+          <span class="t-note">Time runs 60x: a 25 min session takes 25 seconds. Fast-mode minutes are stored separately, labelled "demo speed" and never shown as real hours.</span></span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="optSound">
+        <span class="switch" aria-hidden="true"></span>
+        <span class="t-text"><strong>Sound</strong>
+          <span class="t-note">A soft click when a piece lands. Off by default.</span></span>
+      </label>
+      <p class="fine" id="lockNote" hidden>Settings are locked while a session is running.</p>
+    </section>
+
+    <section class="card export-card">
+      <div>
+        <strong>Timelapse</strong>
+        <div class="t-note">A 9:16 video of this world being built, with your focused time on it.</div>
+      </div>
+      <button type="button" class="btn" id="btnExport">Make timelapse</button>
+    </section>
+  </main>
+
+  <!-- SHELF -->
+  <main id="screen-shelf" class="screen" hidden>
+    <h1 class="h1">Shelf</h1>
+    <p class="lede" id="shelfLede">Finished worlds live here, with the real hours you spent on them.</p>
+    <div class="shelf" id="shelfGrid"></div>
+    <section class="card danger-zone">
+      <strong>Reset</strong>
+      <p class="t-note">Delete every world and all progress stored in this browser.</p>
+      <button type="button" class="btn danger" id="btnReset">Reset all progress</button>
+    </section>
+  </main>
+
+  <a class="getapp" href="index.html#waitlist" target="_top">Get the app (spring 2027)</a>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 class="h2" id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script src="logic.js"></script>
+<script src="worlds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

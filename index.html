@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- working name, check trademark before launch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  const WAITLIST_URL = "https://tally.so/r/REPLACE_ME";
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[data-waitlist]').forEach(function (a) { a.href = (function(){var m=/[?&]src=([a-z]{2,8})(&|$)/.exec(location.search);return m?WAITLIST_URL+(WAITLIST_URL.indexOf("?")<0?"?":"&")+"src="+m[1]:WAITLIST_URL;})(); });
+  });
+</script>
+<title>Tiny Worlds Focus: study for an hour, watch a tiny world grow</title>
+<meta name="description" content="A focus timer where every few minutes of studying places one more block in a tiny voxel world. Try the free browser demo.">
+<meta name="theme-color" content="#F2EADB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpolygon points='10,1 19,6 10,11 1,6' fill='%23E9C98F'/%3E%3Cpolygon points='1,6 10,11 10,21 1,16' fill='%23B5533A'/%3E%3Cpolygon points='19,6 10,11 10,21 19,16' fill='%238F3F2B'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" id="top">
+      <svg viewBox="0 0 20 22" aria-hidden="true"><polygon points="10,1 19,6 10,11 1,6" fill="#E9C98F"/><polygon points="1,6 10,11 10,21 1,16" fill="#B5533A"/><polygon points="19,6 10,11 10,21 19,16" fill="#8F3F2B"/></svg>
+      Tiny Worlds Focus
+    </a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a href="#waitlist">Waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">A focus timer for studying</p>
+        <h1>Study for an hour. Watch a <em>tiny world</em> grow.</h1>
+        <p class="lead">Name what you are working on, pick a world and start the timer. Every few minutes of focus places one more block. Ten hours of focus finishes a whole miniature world.</p>
+
+        <div class="ctas">
+          <a class="btn primary big mobile-only" href="app.html">Try it in your browser</a>
+          <a class="btn primary hide-mobile" href="app.html">Open the demo in a full tab</a>
+          <a class="btn" href="#waitlist">Join the waitlist</a>
+        </div>
+        <p class="status">The browser demo is free to try now. The phone app is planned for spring 2027.</p>
+
+        <figure class="preview-m">
+          <canvas id="preview" role="img" aria-label="Preview of the three worlds being built"></canvas>
+          <figcaption id="previewCap">The same renderer the demo uses, building a world in fast-forward.</figcaption>
+        </figure>
+      </div>
+
+      <div class="phone" role="group" aria-label="Live demo">
+        <iframe id="demoFrame" title="Tiny Worlds Focus demo" data-src="app.html" loading="lazy"></iframe>
+        <p>This is the live demo. Try fast mode to see a world grow in seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Name a goal, pick a world</h3><p>"Finals week", "Chemistry", anything. Then choose Lighthouse Island, Ramen Shop or Space Station.</p></li>
+        <li><h3>Focus in 25, 50 or 90 minute sessions</h3><p>Pieces appear in proportion to the minutes you focus: by default one piece every 4 minutes, 150 pieces per world.</p></li>
+        <li><h3>Strict mode keeps it honest</h3><p>Leave the tab for more than 10 seconds and the piece being built cracks. You lose the minutes since your last placed piece, never what you already built. You can switch it off.</p></li>
+        <li><h3>Turn a month into 10 seconds</h3><p>Export a 9:16 timelapse of your world growing from nothing, with the real number of hours you focused on it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Where this is at</h2>
+      <div class="note">
+        <p>This is an early demo by an independent developer. It runs in your browser, has no account and sends nothing anywhere: your progress stays in your browser's storage.</p>
+        <p>If enough people want it, the iPhone and Android app comes next, with more worlds as optional theme packs. The demo has a fast mode (time runs 60x) for testing; those minutes are always labelled "demo speed", never as real hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="waitlist">
+    <div class="wrap">
+      <h2>Get one email when the app launches</h2>
+      <p>Join the waitlist and you will get a single email when Tiny Worlds Focus is out on iPhone and Android.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#waitlist" data-waitlist target="_blank" rel="noopener">Join the waitlist</a>
+      </div>
+      <p class="fine">One email when the app launches, no spam; unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>When is the app out?</summary>
+          <p>Spring 2027 on iPhone and Android is the plan. That date is not guaranteed; the waitlist email is how you will hear when it is ready.</p>
+        </details>
+        <details>
+          <summary>Will it cost money?</summary>
+          <p>The plan is a one-time purchase (around $20 to $25) plus optional theme packs, no subscription. The browser demo is free.</p>
+        </details>
+        <details>
+          <summary>Is my data collected?</summary>
+          <p>No. The demo has no accounts, analytics or cookies. Your progress stays in your browser. The waitlist form only collects the email address you type into it. Details are on the <a href="privacy.html">privacy page</a>.</p>
+        </details>
+        <details>
+          <summary>Does the demo work on my phone?</summary>
+          <p>It is built for current mobile browsers (Safari on iPhone, Chrome on Android). Video export depends on the browser; if recording is not available you get a PNG of the final frame instead. Keep the tab open and the screen on while you focus: with strict mode on, switching away or letting your phone lock for more than 10 seconds cracks the piece in progress.</p>
+        </details>
+        <details>
+          <summary>What is fast mode?</summary>
+          <p>A switch for testing and recording that runs time 60 times faster. Minutes made in fast mode are stored separately and shown as "demo speed", never as real focus hours.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tiny Worlds Focus (working name). No cookies, no analytics.</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="app.html">Demo</a></span>
+  </div>
+</footer>
+
+<script src="logic.js"></script>
+<script src="worlds.js"></script>
+<script>
+(function () {
+  'use strict';
+  var wide = window.matchMedia('(min-width: 900px)');
+  var frame = document.getElementById('demoFrame');
+  var canvas = document.getElementById('preview');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var running = false, scenes = {}, order = ['island', 'ramen', 'space'], idx = 0, cycleStart = 0, sized = '';
+  var BUILD = 6500, HOLD = 3000;
+
+  function scene(id) {
+    if (!scenes[id]) { scenes[id] = window.TWWorlds.createScene(id); scenes[id].setTiming({ dur: 360, stagger: 16, gap: 40, puff: 200 }, 8); sized = ''; }
+    return scenes[id];
+  }
+  function fit(sc) {
+    var r = canvas.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    var key = Math.round(r.width) + 'x' + Math.round(r.height) + '@' + dpr + order[idx];
+    if (key === sized || !r.width) return;
+    sized = key;
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    sc.layout(r.width, r.height, dpr);
+  }
+  function frameFn(now) {
+    if (!running) return;
+    requestAnimationFrame(frameFn);
+    if (document.hidden) return;
+    var sc = scene(order[idx]);
+    fit(sc);
+    var rr = canvas.getBoundingClientRect();
+    if (rr.bottom < 0 || rr.top > window.innerHeight) return; // scrolled off screen: skip drawing
+    if (!cycleStart) { cycleStart = now; sc.placeTo(0, now, false); }
+    var el = now - cycleStart;
+    if (el > BUILD + HOLD) { idx = (idx + 1) % order.length; cycleStart = 0; return; }
+    var f = Math.min(1, el / BUILD), fe = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    sc.placeTo(Math.round(fe * sc.world.pieces), now, true);
+    sc.update(now);
+    sc.draw(canvas.getContext('2d'), now / 1000, { now: now });
+  }
+  function staticPreview() {
+    var sc = scene('island'); fit(sc);
+    sc.placeTo(sc.world.pieces, 0, false); sc.update(0);
+    sc.draw(canvas.getContext('2d'), 2, { now: 0 });
+  }
+  function apply() {
+    if (wide.matches) {
+      running = false;
+      if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    } else if (!window.TWWorlds) {
+      return;
+    } else if (reduce) {
+      staticPreview();
+    } else if (!running) {
+      running = true; requestAnimationFrame(frameFn);
+    }
+  }
+  if (wide.addEventListener) wide.addEventListener('change', apply); else if (wide.addListener) wide.addListener(apply);
+  apply();
+})();
+</script>
+</body>
+</html>
